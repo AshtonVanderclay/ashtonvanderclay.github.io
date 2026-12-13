@@ -94,6 +94,19 @@
     .skills h3 { font-size: 1rem; margin-bottom: 8px; }
     .skills ul { list-style: none; color: var(--muted); }
     .skills li { padding: 2px 0; }
+    /* Education & certifications */
+    .edu { display: grid; gap: 16px; }
+    .edu-item {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px; padding: 16px 20px;
+    }
+    .edu-item h3 { font-size: 1.05rem; margin-bottom: 2px; }
+    .edu-item .school { color: var(--muted); font-size: 0.95rem; }
+    .edu-item .date { color: var(--text); font-size: 0.9rem; white-space: nowrap; }
+    .edu h3.sub { font-size: 1.1rem; margin-top: 16px; }
+    @media (max-width: 600px) { .edu-item { flex-direction: column; gap: 4px; } }
 
     footer { padding: 40px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; text-align: center; }
 
@@ -112,6 +125,7 @@
       <ul>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -199,6 +213,39 @@
       <p>
         I'm currently looking for engineering internship and co-op opportunities.
       </p>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education &amp; Certifications</h2>
+      <div class="edu">
+        <div class="edu-item">
+          <div>
+            <h3>B.S.E. Mechanical Engineering</h3>
+            <div class="school">Grand Valley State University</div>
+          </div>
+          <div class="date">May 2030</div>
+        </div>
+        <div class="edu-item">
+          <div>
+            <h3>A.A. Pre-Engineering</h3>
+            <div class="school">Grand Rapids Community College</div>
+          </div>
+          <div class="date">May 2027</div>
+        </div>
+
+        <!-- CERTIFICATIONS: uncomment this heading and copy an edu-item block for each cert.
+        <h3 class="sub">Certifications</h3>
+        <div class="edu-item">
+          <div>
+            <h3>Certification Name</h3>
+            <div class="school">Issuing Organization</div>
+          </div>
+          <div class="date">Year</div>
+        </div>
+        -->
+      </div>
     </div>
   </section>
 
