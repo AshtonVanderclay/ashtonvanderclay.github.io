@@ -186,8 +186,27 @@
 
     footer { padding: 40px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; text-align: center; }
 
+    /* Phone menu button (three-line "hamburger"); hidden on wide screens */
+    .menu-btn { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
+    .menu-btn span { display: block; width: 22px; height: 2px; margin: 5px 0; background: var(--text); transition: transform 0.25s, opacity 0.25s; }
+    nav.open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }   /* lines turn into an X */
+    nav.open .menu-btn span:nth-child(2) { opacity: 0; }
+    nav.open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 700px) {
+      .menu-btn { display: block; }
+      nav ul {
+        display: none;                                  /* hidden until the button is tapped */
+        position: absolute; top: 60px; left: 0; right: 0;
+        flex-direction: column; gap: 0;
+        background: var(--bg); border-bottom: 2px solid var(--accent);
+      }
+      nav.open ul { display: flex; }
+      nav ul a { display: block; padding: 14px 24px; font-size: 1.05rem; border-top: 1px solid var(--border); }
+      nav ul a:hover { background: var(--panel); }
+    }
+
     @media (max-width: 600px) {
-      nav ul { gap: 14px; }
       header { padding: 64px 0 48px; }
       header h1 { font-size: 2rem; }
     }
@@ -198,7 +217,10 @@
   <nav>
     <div class="wrap">
       <a class="brand" href="#">Ashton Vanderclay</a>
-      <ul>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="nav-links">
         <li><a href="#projects">Projects</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#education">Education</a></li>
@@ -472,6 +494,22 @@
   </footer>
 
   <script>
+    // Phone menu: open/close the nav links, and close after a link is tapped
+    const nav = document.querySelector('nav');
+    const menuBtn = document.querySelector('.menu-btn');
+    menuBtn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    document.querySelectorAll('#nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Open menu');
+      });
+    });
+
     // Fade each section in the first time it scrolls into view.
     // If this script doesn't run, sections simply stay visible.
     if ('IntersectionObserver' in window &&
