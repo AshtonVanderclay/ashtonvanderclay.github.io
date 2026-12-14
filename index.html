@@ -69,6 +69,21 @@
     section:nth-of-type(even) .edu-item { background: var(--panel-alt); }
     /* Hero: faint red glow in the top corner */
     header { background: radial-gradient(ellipse 125% 170% at 82% 0%, rgba(225, 6, 0, 0.26), transparent 72%); }
+    /* TODO (Ashton): replace this topo pattern with a faded line drawing of one of MY OWN CAD renders.
+       How: export a render, convert its outlines to white lines on a transparent PNG,
+       save it in images/, then change the background line below to something like:
+       background: url("images/my-render-lines.png") right -40px center / auto 115% no-repeat;
+       opacity around 0.13, and tone it down on phones so it doesn't sit behind the text. */
+    /* Topographic contour lines behind the hero, fading out toward the left and bottom */
+    header { position: relative; overflow: hidden; }
+    header::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: url("images/topo.svg") center / cover no-repeat;
+      opacity: 0.10;
+      -webkit-mask-image: radial-gradient(ellipse 110% 140% at 80% 0%, #000 30%, transparent 80%);
+              mask-image: radial-gradient(ellipse 110% 140% at 80% 0%, #000 30%, transparent 80%);
+    }
+    header .wrap { position: relative; z-index: 1; }   /* keep text above the pattern */
     section h2 { font-size: 1.6rem; margin-bottom: 24px; }
     section h2::after {
       content: ""; display: block; width: 48px; height: 3px;
