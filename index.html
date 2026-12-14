@@ -63,6 +63,13 @@
     }
     section p { color: var(--muted); max-width: 720px; }
     section p + p { margin-top: 14px; }  /* space between stacked paragraphs */
+    /* About: photo beside text, stacked on small screens */
+    .about-grid { display: flex; gap: 32px; align-items: flex-start; }
+    .headshot {
+      width: 340px; max-width: 100%; height: auto; flex-shrink: 0;
+      border-radius: 8px; border: 1px solid var(--border);
+    }
+    @media (max-width: 800px) { .about-grid { flex-direction: column; } }
     /* AEGIS section */
     .role { margin-top: 24px; }
     .role h3 { font-size: 1.1rem; }
@@ -181,8 +188,9 @@
               <span class="tag">3D Printing</span>
               <span class="tag">Project Management</span>
             </div>
-          </div>       other end -->
+          </div>
         </div>
+        end of placeholder card -->
         <div class="card">
           <img src="images/aegis-001.webp" alt="AEGIS-001 drawer slide ball retainer and loader">
           <div class="body">
@@ -237,20 +245,25 @@
   <section id="about">
     <div class="wrap">
       <h2>About</h2>
-      <p>
-        I'm a mechanical engineering student at Grand Rapids Community College, transferring to
-        Grand Valley State University in Summer 2027 to complete my B.S.E. in Mechanical Engineering. I'm especially
-        interested in aerospace and in designing parts that actually get built.
-      </p>
-      <p>
-        As Project Engineer for AEGIS, GRCC's student engineering society, I review the club's project
-        drawings and designs, help with 3D modeling, and have led member workshops on GD&amp;T and tolerance
-        stackup, FEA, FMEA, and Lean Manufacturing. Outside of class I'm usually working on something
-        hands-on: modifying small engines, 3D printing, or building a custom RC car from scratch.
-      </p>
-      <p>
-        I'm currently looking for engineering internship and co-op opportunities.
-      </p>
+      <div class="about-grid">
+        <img class="headshot" src="images/ashton.jpg" alt="Portrait of Ashton Vanderclay">
+        <div class="about-text">
+          <p>
+            I'm a mechanical engineering student at Grand Rapids Community College, transferring to
+            Grand Valley State University in Summer 2027 to complete my B.S.E. in Mechanical Engineering. I'm especially
+            interested in aerospace and in designing parts that actually get built.
+          </p>
+          <p>
+            As Project Engineer for AEGIS, GRCC's student engineering society, I review the club's project
+            drawings and designs, help with 3D modeling, and have led member workshops on GD&amp;T and tolerance
+            stackup, FEA, FMEA, and Lean Manufacturing. Outside of class I'm usually working on something
+            hands-on: modifying small engines, 3D printing, or building a custom RC car from scratch.
+          </p>
+          <p>
+            I'm currently looking for engineering internship and co-op opportunities.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
