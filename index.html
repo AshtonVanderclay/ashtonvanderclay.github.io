@@ -101,8 +101,15 @@
       overflow: hidden;
       display: flex; flex-direction: column;
     }
-    .card { transition: border-color 0.2s; }
-    .card:hover { border-color: var(--accent); }
+    /* Card hover: lift up, red border, soft red glow, slight image zoom */
+    .card { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(225, 6, 0, 0.18);
+    }
+    .card img { transition: transform 0.4s ease; }
+    .card:hover img { transform: scale(1.04); }
     .card img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; background: #1f1f1f; }  /* height scales with width */
     .card .body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
     .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
@@ -138,6 +145,17 @@
     .edu-item .date { color: var(--text); font-size: 0.9rem; white-space: nowrap; }
     .edu h3.sub { font-size: 1.1rem; margin-top: 16px; }
     @media (max-width: 600px) { .edu-item { flex-direction: column; gap: 4px; } }
+    /* Education hover: slide right a little and brighten the border */
+    .edu-item { transition: transform 0.25s ease, border-color 0.25s ease; }
+    .edu-item:hover { transform: translateX(4px); border-color: var(--accent); }
+    /* Smooth color change on all buttons */
+    .btn { transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    /* Respect visitors who turn off animations in their system settings */
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+      .card:hover, .card:hover img, .edu-item:hover, .btn:hover { transform: none; }
+    }
 
     footer { padding: 40px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; text-align: center; }
 
